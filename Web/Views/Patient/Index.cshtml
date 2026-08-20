@@ -1,0 +1,67 @@
+@model IEnumerable<NewLifeHospital.Web.Models.PatientInfo>
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1>Patients Details</h1>
+
+<p>
+    <a asp-action="RegisterForMembership">Register New</a>
+    <a asp-action="UpdateEmail">Update Email</a> |
+    <a asp-action="CancelMembership">Cancel Membership</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BloodGroup)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContactNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmailID)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.RegistrationId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PatientName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.BloodGroup)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ContactNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EmailID)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

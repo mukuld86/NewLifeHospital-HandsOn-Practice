@@ -1,0 +1,26 @@
+@model NewLifeHospital.Web.Models.PatientInfo
+
+@{
+    ViewData["Title"] = "Cancel Membership";
+}
+
+<h1>Cancel Membership</h1>
+
+    <form asp-action="CancelMembership" method="post">
+    <div class="form-group">
+        <label asp-for="RegistrationId" class="control-label"></label>
+        <input asp-for="RegistrationId" class="form-control" />
+        <span asp-validation-for="RegistrationId" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <input type="submit"
+           value="Cancel Membership"
+           class="btn btn-danger" />
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back to List
+    </a>
+</form>
+</div>
